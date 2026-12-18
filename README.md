@@ -9,7 +9,7 @@ Tudo fica em `js/agenda.js`.
 
 ```js
 window.SOUL_AGENDA = [
-  { data: "2026-11-21", hora: "19:30", atracao: "Old Is Cool", estilo: "Rock", foto: "img/bandas/old-is-cool.jpg" }
+  { data: "2026-11-21", hora: "19:30", atracao: "Old Is Cool", estilo: "Rock", foto: "img/bandas/old-is-cool.webp" }
 ];
 ```
 

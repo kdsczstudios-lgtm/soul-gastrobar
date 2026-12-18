@@ -19,7 +19,7 @@
   function linkSeguro(url) { return /^https:\/\/(www\.)?sympla\.com\.br\//.test(url || "") ? url : null; }
   function arquivoLocal(c) {
     return /^(img|video)\/[\w\-\/]+\.(jpe?g|png|webp|mp4|webm)$/i.test(c || "") ||
-      /^data:(image|video)\/(jpeg|png|webp|mp4);base64,/.test(c || "") ? c : null;
+      /^data:(image|video)\/(jpeg|png|webp|mp4|webm);base64,/.test(c || "") ? c : null;
   }
   function descricaoShow(s) { return "show " + s.atracao; }
 
@@ -73,6 +73,28 @@
       li.appendChild(bt);
       lista.appendChild(li);
     });
+  }
+
+  // Dados de evento (schema.org) dos próximos shows, para o Google e buscas com IA. Sai do agenda.js, então se atualiza sozinho.
+  if (shows.length) {
+    var base = "https://soulgastrobar.com.br/";
+    var ld = document.createElement("script"); ld.type = "application/ld+json";
+    ld.textContent = JSON.stringify(shows.slice(0, 10).map(function (s) {
+      var ev = {
+        "@context": "https://schema.org", "@type": "MusicEvent",
+        name: String(s.atracao).slice(0, 80) + " ao vivo no Soul Gastrobar",
+        startDate: s.data + "T" + s.hora + ":00-03:00",
+        eventStatus: "https://schema.org/EventScheduled",
+        eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
+        location: { "@type": "BarOrPub", name: "Soul Gastrobar", address: { "@type": "PostalAddress", streetAddress: "Av. Independência, 427", addressLocality: "Taubaté", addressRegion: "SP", addressCountry: "BR" } },
+        performer: { "@type": "MusicGroup", name: String(s.atracao).slice(0, 80) },
+        organizer: { "@type": "Organization", name: "Soul Gastrobar", url: base },
+        description: (s.estilo ? String(s.estilo).slice(0, 60) + " ao vivo" : "Música ao vivo") + " no Soul Gastrobar, em Taubaté. Reservas pelo WhatsApp."
+      };
+      var f = arquivoLocal(s.foto); if (f && f.indexOf("data:") !== 0) ev.image = [base + f];
+      return ev;
+    }));
+    document.head.appendChild(ld);
   }
 
   // Pop-up da banda
