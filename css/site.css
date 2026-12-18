@@ -36,15 +36,22 @@ h2, h3 { text-wrap: balance; }
 .pular { position: absolute; left: -9999px; }
 .pular:focus { left: 1rem; top: 1rem; z-index: 50; background: var(--creme); color: var(--noite); padding: .5rem .8rem; }
 
-/* Botões: retos, com letra alta e estreita, como nas placas de bar antigas */
+/* Botões: placa art déco, com um fio interno, letras finas e bem espaçadas */
 .botao {
-  display: inline-flex; align-items: center; justify-content: center; min-height: 3rem; padding: .7rem 1.6rem;
-  font: 700 1.05rem/1 var(--f-titulo); letter-spacing: .14em; text-transform: uppercase; text-decoration: none;
-  color: var(--noite); background: var(--cobre); border: 1px solid var(--cobre); cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center; min-height: 3.1rem;
+  padding: .95rem 1.85rem .95rem 2.15rem;
+  font: 600 .76rem/1 var(--f-texto); letter-spacing: .3em; text-transform: uppercase; text-decoration: none;
+  color: var(--noite); background: var(--cobre); border: 0; cursor: pointer;
+  box-shadow: inset 0 0 0 3px var(--cobre), inset 0 0 0 4px rgba(15, 12, 10, .42);
+  transition: background-color .35s ease, color .35s ease, box-shadow .35s ease;
 }
-.botao:hover { background: var(--creme); border-color: var(--creme); color: var(--noite); }
-.botao-linha { background: transparent; color: var(--creme); border-color: var(--creme); }
-.botao-linha:hover { background: var(--creme); color: var(--noite); }
+.botao:hover { color: var(--noite); background: var(--creme); box-shadow: inset 0 0 0 3px var(--creme), inset 0 0 0 4px rgba(15, 12, 10, .42); }
+.botao-linha {
+  color: var(--creme); background: rgba(15, 12, 10, .28);
+  box-shadow: inset 0 0 0 1px rgba(239, 228, 207, .75), inset 0 0 0 4px transparent, inset 0 0 0 5px rgba(239, 228, 207, .25);
+}
+.botao-linha:hover { color: var(--noite); background: var(--creme); box-shadow: inset 0 0 0 1px var(--creme), inset 0 0 0 4px var(--creme), inset 0 0 0 5px rgba(15, 12, 10, .3); }
+.botao:focus-visible { outline: 1px solid var(--cobre); outline-offset: 4px; }
 
 /* Barra do topo: Menu, o S e Reservar */
 .topo {
@@ -58,7 +65,11 @@ h2, h3 { text-wrap: balance; }
   border-bottom: 1px solid currentColor;
 }
 .topo-menu { justify-self: start; }
-.topo-reservar { justify-self: end; color: var(--cobre); }
+.topo-reservar {
+  justify-self: end; color: var(--cobre); border: 1px solid rgba(208, 145, 92, .7); padding: .6rem 1rem .6rem 1.15rem;
+  font: 600 .72rem/1 var(--f-texto); letter-spacing: .28em; transition: background-color .3s ease, color .3s ease;
+}
+.topo-reservar:hover { background: var(--cobre); color: var(--noite); }
 .topo-marca img { width: 44px; height: 44px; }
 
 /* Menu em tela cheia */
@@ -120,7 +131,8 @@ body.modal-aberto { overflow: hidden; }
   display: inline-flex; align-items: baseline; gap: .6rem; padding: .4rem .95rem; min-height: 2.3rem; cursor: pointer;
   font: 500 .95rem/1.2 var(--f-texto); color: var(--creme); background: transparent; border: 1px solid var(--linha);
 }
-.show-chip:hover { border-color: var(--cobre); }
+.show-chip { transition: border-color .3s ease, background-color .3s ease; background: rgba(239, 228, 207, .03); }
+.show-chip:hover { border-color: var(--cobre); background: rgba(208, 145, 92, .1); }
 .chip-data { color: var(--cobre); font: 700 1.05rem/1 var(--f-titulo); letter-spacing: .06em; font-variant-numeric: tabular-nums; }
 .show-vazio { color: var(--fumaca); font-size: .95rem; }
 
@@ -144,9 +156,9 @@ body.modal-aberto { overflow: hidden; }
 .happy h2 .hh-1 { font: 800 clamp(3rem, 7vw, 4.8rem)/.9 var(--f-titulo); text-transform: uppercase; }
 .happy h2 .hh-2 { font: italic 400 clamp(2rem, 4.5vw, 3rem)/1 var(--f-frase); color: var(--cobre); }
 .ofertas { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; width: 100%; max-width: 30rem; grid-template-columns: 1fr 1fr; }
-.ofertas li { display: grid; gap: .4rem; align-content: start; padding: 1.3rem 1rem; border: 1px solid var(--linha); outline: 1px solid var(--linha); outline-offset: 4px; }
+.ofertas li { display: grid; gap: .4rem; align-content: center; padding: 1.3rem 1rem; border: 1px solid var(--linha); outline: 1px solid var(--linha); outline-offset: 4px; }
 .oferta-grande { font: 800 clamp(1.7rem, 4vw, 2.2rem)/.95 var(--f-titulo); text-transform: uppercase; }
-.ofertas li p:last-child { color: var(--fumaca); font-size: .9rem; }
+.ofertas li p:not(.oferta-grande) { color: var(--fumaca); font-size: .9rem; }
 
 /* Metade texto, metade foto */
 .dividido { display: grid; grid-template-columns: 1fr; border-top: 1px solid var(--linha); }
@@ -272,7 +284,7 @@ html:has(.pagina-cardapio) { scroll-padding-top: 7.5rem; }
 .modal-caixa { padding: clamp(1.3rem, 4vw, 2rem); display: grid; gap: 1rem; }
 .modal-topo { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
 .modal-topo h2 { font: 800 2rem/1 var(--f-titulo); text-transform: uppercase; }
-.modal-fechar { font: 700 .95rem/1 var(--f-titulo); letter-spacing: .14em; text-transform: uppercase; color: var(--creme); background: none; border: 1px solid var(--linha); padding: .5rem .8rem; cursor: pointer; }
+.modal-fechar { font: 600 .7rem/1 var(--f-texto); letter-spacing: .26em; text-transform: uppercase; color: var(--creme); background: none; border: 1px solid var(--linha); padding: .5rem .8rem; cursor: pointer; }
 .modal-fechar:hover { border-color: var(--creme); }
 .modal-texto { color: var(--fumaca); }
 .banda-foto img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; object-position: center 30%; }
@@ -281,7 +293,7 @@ html:has(.pagina-cardapio) { scroll-padding-top: 7.5rem; }
 .banda-sobre { line-height: 1.55; }
 .banda-botoes { display: flex; flex-wrap: wrap; gap: .7rem; margin-top: .4rem; }
 /* Pop-up de reserva: cartão com moldura dupla, campos com linha embaixo */
-.modal-reserva { width: min(30rem, calc(100% - 1.5rem)); background: var(--noite); border-color: var(--cobre); padding: clamp(.7rem, 2vw, .9rem); position: relative; }
+.modal-reserva { width: min(30rem, calc(100% - 1.5rem)); background: var(--noite); border-color: var(--cobre); padding: clamp(.7rem, 2vw, .9rem); position: fixed; }
 .modal-x {
   position: absolute; top: 1.1rem; right: 1.1rem; z-index: 1; width: 2.5rem; height: 2.5rem; display: grid; place-items: center;
   font: 300 1.9rem/1 var(--f-texto); color: var(--creme); background: none; border: 0; cursor: pointer;
@@ -336,10 +348,37 @@ html:has(.pagina-cardapio) { scroll-padding-top: 7.5rem; }
 /* Botão de reserva fixo no celular */
 .reservar-fixo {
   position: fixed; z-index: 15; left: 50%; bottom: 1rem; transform: translateX(-50%);
-  padding: .85rem 1.6rem; background: var(--cobre); color: var(--noite); text-decoration: none; white-space: nowrap;
-  font: 700 1.05rem/1 var(--f-titulo); letter-spacing: .14em; text-transform: uppercase; box-shadow: 0 8px 26px rgba(0, 0, 0, .5);
+  padding: 1rem 1.7rem 1rem 2rem; background: var(--cobre); color: var(--noite); text-decoration: none; white-space: nowrap;
+  font: 600 .76rem/1 var(--f-texto); letter-spacing: .3em; text-transform: uppercase;
+  box-shadow: inset 0 0 0 3px var(--cobre), inset 0 0 0 4px rgba(15, 12, 10, .42), 0 10px 30px rgba(0, 0, 0, .5);
 }
 @media (min-width: 860px) { .reservar-fixo { display: none; } }
+
+/* Aviso do Réveillon: desliza pela esquerda depois da primeira rolagem */
+.aviso-reveillon {
+  position: fixed; z-index: 16; left: 1.25rem; bottom: 1.25rem; width: 18.5rem;
+  display: grid; background: var(--noite); border: 1px solid rgba(208, 145, 92, .8);
+  outline: 1px solid rgba(208, 145, 92, .35); outline-offset: 4px; box-shadow: 0 24px 60px rgba(0, 0, 0, .65);
+}
+.aviso-reveillon.fora { visibility: hidden; opacity: 0; transform: translateX(-120%); }
+.aviso-reveillon img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: center 35%; }
+.aviso-texto { display: grid; gap: .7rem; justify-items: start; padding: 1.1rem 1.2rem 1.3rem; }
+.aviso-texto h2 { font: italic 400 1.7rem/1.05 var(--f-frase); }
+.aviso-texto p { color: var(--fumaca); font-size: .92rem; line-height: 1.45; }
+.aviso-texto .botao { width: 100%; padding-left: 1rem; padding-right: .8rem; white-space: nowrap; font-size: .7rem; letter-spacing: .16em; }
+.aviso-fechar {
+  position: absolute; top: .45rem; right: .45rem; z-index: 1; width: 2.1rem; height: 2.1rem; display: grid; place-items: center;
+  font: 300 1.5rem/1 var(--f-texto); color: var(--creme); background: rgba(15, 12, 10, .7); border: 1px solid var(--linha); border-radius: 50%; cursor: pointer;
+}
+.aviso-fechar:hover { border-color: var(--cobre); color: var(--cobre); }
+@media (max-width: 859px) {
+  .aviso-reveillon { left: .75rem; right: .75rem; bottom: 4.9rem; width: auto; grid-template-columns: 7.5rem 1fr; }
+  .aviso-reveillon img { height: 100%; aspect-ratio: auto; }
+  .aviso-texto { padding: .8rem .9rem .9rem; gap: .45rem; }
+  .aviso-texto h2 { font-size: 1.35rem; padding-right: 2rem; }
+  .aviso-texto p { font-size: .82rem; }
+  .aviso-texto .botao { min-height: 2.6rem; padding: .7rem .6rem; font-size: .66rem; letter-spacing: .16em; }
+}
 
 /* Movimento: só em CSS. Com "reduzir movimento" ou navegador sem suporte, tudo fica parado. */
 @media (prefers-reduced-motion: no-preference) {
@@ -351,6 +390,7 @@ html:has(.pagina-cardapio) { scroll-padding-top: 7.5rem; }
     .topo { animation: topo-fundo linear both; animation-timeline: scroll(root); animation-range: 0 60vh; }
     /* O botão fixo de reserva só aparece depois da abertura, para não cobrir a agenda */
     .reservar-fixo { animation: fixo-aparece linear both; animation-timeline: scroll(root); animation-range: 40vh 70vh; }
+    .aviso-reveillon:not(.fora) { animation: aviso-entra linear both; animation-timeline: scroll(root); animation-range: 55vh 85vh; }
     /* Abertura em camadas: a foto da banda fica mais longe, o texto vem na frente */
     .palco { view-timeline-name: --palco; }
     .palco-midia, .palco-luz, .palco-marca, .palco-banda, .palco-quando, .palco-estilo, .palco h1, .palco-botoes {
@@ -369,6 +409,7 @@ html:has(.pagina-cardapio) { scroll-padding-top: 7.5rem; }
   }
 }
 @keyframes troca { 0% { opacity: 0; } 4% { opacity: 1; } 20% { opacity: 1; } 24% { opacity: 0; } 100% { opacity: 0; } }
+@keyframes aviso-entra { from { transform: translateX(-120%); opacity: 0; visibility: hidden; } to { transform: none; opacity: 1; visibility: visible; } }
 @keyframes fixo-aparece { from { opacity: 0; visibility: hidden; } to { opacity: 1; visibility: visible; } }
 @keyframes topo-fundo { from { background-color: transparent; } to { background-color: rgba(15, 12, 10, .94); } }
 @keyframes px-fundo { from { transform: translateY(0) scale(1.06); } to { transform: translateY(45vh) scale(1.06); } }

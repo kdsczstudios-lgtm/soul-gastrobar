@@ -5,10 +5,11 @@
 // O próximo show aparece no topo do site com a foto ou o vídeo da banda e o nome dela.
 // Shows com data passada somem sozinhos. A faixa da agenda mostra os 6 próximos.
 window.SOUL_AGENDA = [
-  { data: "2026-11-26", hora: "19:30", atracao: "Banda Outs", estilo: "Pop rock", foto: "img/bandas/outs.jpg" },
-  { data: "2026-11-27", hora: "19:30", atracao: "Lóssios", estilo: "Brasilidades", foto: "img/bandas/lossios.jpg" },
-  { data: "2026-11-28", hora: "13:30", atracao: "Luara e as Comadres", estilo: "Samba", foto: "img/bandas/luara-e-as-comadres.jpg" },
-  { data: "2026-11-28", hora: "19:30", atracao: "London", estilo: "Rock", foto: "img/bandas/london.jpg" }
+  { data: "2026-12-15", hora: "19:30", atracao: "Gu Ferreira", estilo: "Brasilidades", foto: "img/bandas/gu-ferreira.jpg" },
+  { data: "2026-12-16", hora: "19:30", atracao: "Renata & Talita", estilo: "Sertanejo", foto: "img/bandas/renata-e-talita.jpg" },
+  { data: "2026-12-17", hora: "19:30", atracao: "Banda Outs", estilo: "Pop rock", foto: "img/bandas/outs-dez.jpg" },
+  { data: "2026-12-18", hora: "19:30", atracao: "Samoa", estilo: "Brasilidades", foto: "img/bandas/samoa.jpg" },
+  { data: "2026-12-19", hora: "19:00", atracao: "Night Fever Ho ho ho", estilo: "DJs e classic rock", foto: "img/bandas/night-fever.jpg", sobre: "Luizinho & Marcelo Boto convidam: DJ Vinicius Leme, banda Oldway (classic rock) e DJ Marcelo Boto. Com a 99 FM." }
 ];
 
 // Foto ou vídeo do topo quando não há show marcado (de preferência uma banda no palco do Soul).
@@ -23,3 +24,6 @@ window.SOUL_GALERIA = [
   { quadro: 5, foto: "img/galeria/entrada-aperol.jpg", legenda: "Entrada da casa com Aperol Spritz" },
   { quadro: 6, foto: "img/galeria/aniversario.jpg", legenda: "Aniversário comemorado no Soul" }
 ];
+
+// RÉVEILLON — aviso que desliza pela esquerda depois da primeira rolagem. Para tirar do site, deixe ativo: false.
+window.SOUL_REVEILLON = { ativo: true, ate: "2026-12-31", foto: "img/galeria/reveillon-2027.jpg" };

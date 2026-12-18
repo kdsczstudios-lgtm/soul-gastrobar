@@ -32,7 +32,7 @@
     if (!d) return;
     d.addEventListener("close", function () {
       if (!document.querySelector("dialog[open]")) document.body.classList.remove("modal-aberto");
-      var v = volta(); if (v && v.focus && !document.querySelector("dialog[open]")) v.focus();
+      var v = volta(); if (v && v.focus && !document.querySelector("dialog[open]")) v.focus({ preventScroll: true });
     });
     d.addEventListener("click", function (e) { if (e.target === d) d.close(); });
   }
@@ -173,8 +173,32 @@
   }
 
   document.querySelectorAll("[data-evento]").forEach(function (link) {
-    link.addEventListener("click", function () { preencherMotivo(link.getAttribute("data-evento")); });
+    link.addEventListener("click", function () {
+      preencherMotivo(link.getAttribute("data-evento"));
+      var dia = link.getAttribute("data-data"), cd = $("r-data");
+      if (dia && cd) cd.value = dia;
+    });
   });
+
+  // Aviso do Réveillon: aparece pela esquerda depois da primeira rolagem, até a data em SOUL_REVEILLON.ate
+  var aviso = $("aviso-reveillon"), rev = window.SOUL_REVEILLON || {};
+  var fechouAviso = false;
+  try { fechouAviso = sessionStorage.getItem("soul-reveillon-fechado") === "1"; } catch (e) {}
+  if (aviso && rev.ativo && !fechouAviso && (!rev.ate || new Date(rev.ate + "T23:59:59") >= new Date())) {
+    var fotoRev = arquivoLocal(rev.foto); if (fotoRev) $("reveillon-foto").src = fotoRev;
+    aviso.hidden = false;
+    // Sem animação ligada à rolagem (navegadores antigos): mostra depois da primeira rolagem
+    if (!(window.CSS && CSS.supports && CSS.supports("animation-timeline", "scroll()"))) {
+      aviso.classList.add("fora");
+      window.addEventListener("scroll", function mostra() {
+        if (window.scrollY > window.innerHeight * 0.6) { aviso.classList.remove("fora"); window.removeEventListener("scroll", mostra); }
+      }, { passive: true });
+    }
+    $("reveillon-fechar").addEventListener("click", function () {
+      aviso.hidden = true;
+      try { sessionStorage.setItem("soul-reveillon-fechado", "1"); } catch (e) {}
+    });
+  }
 
   // Pop-up de reserva: todo link para #reservar abre o formulário
   var modal = $("modal-reserva"), abriuDe = null;
@@ -184,7 +208,7 @@
     $("r-pronto").hidden = true; $("r-erro").hidden = true; $("form-reserva").hidden = false;
     if (menuTela && menuTela.open) menuTela.close();
     abrir(modal);
-    var nome = $("r-nome"); if (nome) nome.focus();
+    var nome = $("r-nome"); if (nome) nome.focus({ preventScroll: true });
   }
   if (modal) {
     aoFechar(modal, function () { return abriuDe; });
