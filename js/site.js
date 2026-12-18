@@ -246,8 +246,6 @@
   function sugerirShow(s) {
     if (!s) return;
     if (campoData && !campoData.value) campoData.value = s.data;
-    var sel = $("r-hora");
-    if (sel && !sel.value && sel.querySelector('option[value="' + s.hora + '"]')) sel.value = s.hora;
   }
   $("banda-reservar") && $("banda-reservar").addEventListener("click", function () { sugerirShow(bandaAtual); });
   $("palco-reservar") && $("palco-reservar").addEventListener("click", function () { sugerirShow(s0); });
@@ -255,12 +253,11 @@
   if (form) {
     form.addEventListener("submit", function (e) {
       e.preventDefault();
-      var nome = limpar(form.nome.value, 60), data = limpar(form.data.value, 10), hora = limpar(form.hora.value, 5);
+      var nome = limpar(form.nome.value, 60), data = limpar(form.data.value, 10);
       var pessoas = parseInt(form.pessoas.value, 10), motivo = limpar(form.motivo.value, 80);
       var faltando = [];
       if (!nome) faltando.push("seu nome");
       if (!/^\d{4}-\d{2}-\d{2}$/.test(data)) faltando.push("o dia");
-      if (!/^\d{2}:\d{2}$/.test(hora)) faltando.push("o horário");
       if (!(pessoas >= 1 && pessoas <= 60)) faltando.push("quantas pessoas (de 1 a 60)");
       if (faltando.length) {
         erro.textContent = "Falta preencher " + faltando.join(", ") + ".";
@@ -271,10 +268,10 @@
       var p = data.split("-"), dt = new Date(+p[0], +p[1] - 1, +p[2]);
       var dataCompleta = p[2] + "/" + p[1] + "/" + p[0];
       var msg = "Olá, Soul! Quero reservar uma mesa.\nNome: " + nome +
-        "\nData: " + dataCompleta + " às " + horaBR(hora) +
+        "\nData: " + dataCompleta +
         "\nPessoas: " + pessoas + (motivo ? "\nOcasião: " + motivo : "");
       resumo.textContent = "";
-      [["Nome", nome], ["Dia", maiuscula(SEMANA[dt.getDay()]) + ", " + p[2] + "/" + p[1]], ["Horário", horaBR(hora)],
+      [["Nome", nome], ["Dia", maiuscula(SEMANA[dt.getDay()]) + ", " + p[2] + "/" + p[1]],
        ["Pessoas", String(pessoas)], ["Ocasião", motivo]].forEach(function (l) {
         if (!l[1]) return;
         var linha = el("div"); linha.appendChild(el("dt", null, l[0])); linha.appendChild(el("dd", null, l[1])); resumo.appendChild(linha);
