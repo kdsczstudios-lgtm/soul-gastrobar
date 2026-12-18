@@ -21,7 +21,7 @@
     return /^(img|video)\/[\w\-\/]+\.(jpe?g|png|webp|mp4|webm)$/i.test(c || "") ||
       /^data:(image|video)\/(jpeg|png|webp|mp4);base64,/.test(c || "") ? c : null;
   }
-  function descricaoShow(s) { return s.atracao + ", " + SEMANA[s._d.getDay()] + " " + dataBR(s.data); }
+  function descricaoShow(s) { return "show " + s.atracao; }
 
   var campoMotivo = $("r-motivo");
   function preencherMotivo(texto) { if (campoMotivo) campoMotivo.value = texto; }
@@ -267,9 +267,11 @@
       erro.hidden = true;
       var p = data.split("-"), dt = new Date(+p[0], +p[1] - 1, +p[2]);
       var dataCompleta = p[2] + "/" + p[1] + "/" + p[0];
-      var msg = "Olá, Soul! Quero reservar uma mesa.\nNome: " + nome +
-        "\nData: " + dataCompleta +
-        "\nPessoas: " + pessoas + (motivo ? "\nOcasião: " + motivo : "");
+      // Mensagem no formato combinado com a casa; "para o" só quando a ocasião é show, Réveillon ou Happy Hour
+      var paraO = /^(show|r[ée]veillon|happy hour)/i.test(motivo);
+      var msg = "Olá, meu nome é " + nome + ", tenho interesse em reservar uma mesa para " + pessoas +
+        (pessoas === 1 ? " pessoa" : " pessoas") + " no dia " + dataCompleta +
+        (motivo ? (paraO ? " para o " + motivo : " (" + motivo + ")") : "") + ". Vocês têm disponibilidade?";
       resumo.textContent = "";
       [["Nome", nome], ["Dia", maiuscula(SEMANA[dt.getDay()]) + ", " + p[2] + "/" + p[1]],
        ["Pessoas", String(pessoas)], ["Ocasião", motivo]].forEach(function (l) {
